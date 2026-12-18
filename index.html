@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harneet Dhillon | AI marketing workflows</title>
+<meta name="description" content="AI workflows built in Claude Code by Harneet Dhillon, a marketer and creator in San Francisco: a content operating system, a holiday collab agent, an AI video editor for CapCut and a B2B content pipeline.">
+<meta property="og:title" content="Harneet Dhillon | AI marketing workflows">
+<meta property="og:description" content="I build audiences, and the AI systems behind them.">
+<meta property="og:image" content="https://hdhillon02.github.io/img/content-engine.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238A2446'/><text x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>HD</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --berry: #8A2446;
+    --berry-soft: #F6E8EC;
+    --ink: #1E1A1C;
+    --grey: #5F575B;
+    --line: #E7DFE2;
+    --bg: #FFFCFA;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
+    font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--berry); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top */
+  header { padding: 72px 0 40px; }
+  .eyebrow { font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--berry); margin: 0 0 14px; }
+  h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px; font-weight: 800; }
+  h1 span { color: var(--berry); }
+  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--grey); max-width: 720px; margin: 0 0 28px; }
+  .lede b { color: var(--ink); font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .links a {
+    display: inline-block; padding: 8px 16px; border: 1.5px solid var(--berry); border-radius: 999px;
+    font-weight: 700; font-size: 15px; text-decoration: none;
+  }
+  .links a.solid { background: var(--berry); color: #fff; }
+  .links a:hover { background: var(--berry-soft); }
+  .links a.solid:hover { background: #6E1C38; }
+
+  /* Index */
+  nav.index { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,252,250,.92); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(6px); }
+  nav.index ol { display: flex; gap: 6px 26px; flex-wrap: wrap; list-style: none; margin: 0; padding: 14px 0; counter-reset: n; }
+  nav.index li { counter-increment: n; font-weight: 700; font-size: 15px; }
+  nav.index li::before { content: "0" counter(n) " "; color: var(--berry); }
+  nav.index a { color: var(--ink); text-decoration: none; }
+  nav.index a:hover { color: var(--berry); }
+
+  /* Projects */
+  main { padding: 16px 0 40px; }
+  .project { padding: 64px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 60px; }
+  .project:last-of-type { border-bottom: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .tags li { font-size: 13px; font-weight: 700; color: var(--berry); background: var(--berry-soft); padding: 3px 10px; border-radius: 999px; }
+  h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 10px; font-weight: 800; }
+  .problem { font-size: 19px; color: var(--grey); margin: 0 0 28px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  h3 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin: 0 0 10px; font-weight: 800; }
+  ul.built { margin: 0 0 24px; padding-left: 20px; }
+  ul.built li { margin-bottom: 8px; }
+  ul.built li::marker { color: var(--berry); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 24px; }
+  .stats.two, .stats.four { grid-template-columns: repeat(2, 1fr); }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .stat strong { display: block; font-size: 26px; line-height: 1.1; color: var(--berry); font-weight: 800; }
+  .stat span { font-size: 14px; color: var(--grey); line-height: 1.35; display: block; margin-top: 4px; }
+  .more { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 700; font-size: 16px; }
+  .note { font-size: 14px; color: var(--grey); margin-top: 14px; }
+
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+  figure img + img { margin-top: 14px; }
+  figcaption { font-size: 14px; color: var(--grey); margin-top: 10px; }
+
+  /* Flow diagrams */
+  .flow { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .flow li {
+    position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px 14px 58px; margin-bottom: 22px; counter-increment: step;
+  }
+  .flow li::before {
+    content: counter(step); position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--berry); color: #fff; font-weight: 800; font-size: 15px; display: grid; place-items: center;
+  }
+  .flow li:not(:last-child)::after {
+    content: ""; position: absolute; left: 28px; bottom: -23px; width: 2px; height: 22px; background: var(--berry); opacity: .35;
+  }
+  .flow b { display: block; font-size: 16px; }
+  .flow span { font-size: 14.5px; color: var(--grey); line-height: 1.45; display: block; }
+  .flow li.you { background: var(--berry); border-color: var(--berry); }
+  .flow li.you::before { background: #fff; color: var(--berry); }
+  .flow li.you b, .flow li.you span { color: #fff; }
+  .loop { font-size: 14px; color: var(--berry); font-weight: 700; margin: -10px 0 16px 58px; }
+
+  /* Small project */
+  .small { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .small h2 { font-size: 28px; }
+  .small .problem { font-size: 17px; margin-bottom: 16px; }
+
+  footer { border-top: 1px solid var(--line); padding: 48px 0 64px; }
+  footer p { margin: 0 0 18px; font-size: 19px; font-weight: 700; }
+
+  @media (max-width: 820px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    header { padding: 48px 0 28px; }
+    .grid, .small { grid-template-columns: 1fr; gap: 28px; }
+    .project { padding: 48px 0; }
+    .small { padding: 20px; }
+    nav.index { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="eyebrow">Harneet Dhillon · Marketer and creator · San Francisco</p>
+  <h1>I build audiences, <span>and the AI systems behind them.</span></h1>
+  <p class="lede">
+    I've grown my own channels to <b>50K+ followers and 15M+ views</b>, and led creative strategy for performance channels that drove <b>$47.5M in e-commerce sales at Fenty Beauty</b>.
+    These are the AI workflows I've built in Claude Code to run that kind of work. In every one, AI does the drafting and I make the call.
+  </p>
+  <ul class="links">
+    <li><a class="solid" href="https://www.linkedin.com/in/harneet-dhillon">LinkedIn</a></li>
+    <li><a href="https://www.canva.com/design/DAHd1aP5L7c/RSZcbybUWt20m57TYnNt7w/view">Content portfolio</a></li>
+    <li><a href="https://github.com/hdhillon02">GitHub</a></li>
+    <li><a href="https://x.com/dhillondiaryy">X</a></li>
+    <li><a href="https://www.instagram.com/dhillon.diary">Instagram</a></li>
+  </ul>
+</header>
+
+<nav class="index" aria-label="Projects">
+  <div class="wrap">
+    <ol>
+      <li><a href="#content-system">Content operating system</a></li>
+      <li><a href="#holiday-agent">Holiday collab agent</a></li>
+      <li><a href="#capcut">AI video editing in CapCut</a></li>
+      <li><a href="#b2b-pipeline">B2B content pipeline</a></li>
+      <li><a href="#video-mailbox">Video Mailbox</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="project" id="content-system">
+    <ul class="tags"><li>Content ops</li><li>Multi-agent</li><li>Claude · Grok · Muse · Notion</li></ul>
+    <h2>A content operating system for my creator business</h2>
+    <p class="problem">Every week, a creator business needs planning, writing, trend research, brand outreach and admin. I built an AI team to run it in the background.</p>
+    <div class="grid">
+      <div>
+        <h3>What I built</h3>
+        <ul class="built">
+          <li>A multi-agent system (Claude, Grok, Muse and Notion) that runs 7 automated loops across planning, copywriting, trend research, collab outreach and daily ops.</li>
+          <li>4 learning loops that compare the AI's drafts with what I actually post, and turn my repeated edits into new voice rules.</li>
+          <li>One strategy hub and voice guide that every agent follows, for a weekly calendar of 6 Reels, 5+ X posts and 2 LinkedIn posts.</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><strong>7</strong><span>automated loops</span></div>
+          <div class="stat"><strong>4</strong><span>learning loops for my voice</span></div>
+          <div class="stat"><strong>100%</strong><span>of actions approved by me</span></div>
+        </div>
+        <div class="more">
+          <a href="https://hdhillon02.github.io/2027-content-engine-showcase/">See the visual explainer</a>
+          <a href="https://github.com/hdhillon02/2027-content-engine-showcase">How it's built</a>
+        </div>
+      </div>
+      <figure>
+        <a href="https://hdhillon02.github.io/2027-content-engine-showcase/"><img src="img/content-engine.jpg" alt="The 2027 Content Engine explainer page, showing AI helpers doing the work, Notion holding it, and the creator deciding"></a>
+        <figcaption>The one-page explainer: helpers do the work, Notion holds it, I decide.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="project" id="holiday-agent">
+    <ul class="tags"><li>Influencer marketing</li><li>Outreach</li><li>Claude Code · Notion · Gmail</li></ul>
+    <h2>An AI agent that ran my holiday brand collabs</h2>
+    <p class="problem">The holidays are the busiest season for brand collabs, and most of the work is research and emails. I built an agent in 2 days to do that part.</p>
+    <div class="grid">
+      <div>
+        <h3>What I built</h3>
+        <ul class="built">
+          <li>A Claude Code agent that runs every week: brand research, contact checks, lead scoring and pitch drafts written into Gmail.</li>
+          <li>Guardrails in code: a hard block on sending, a caption check that tests itself, a never-pitch list, and rules that stop duplicate pitches.</li>
+          <li>Drafts only. I read every pitch and hit send myself.</li>
+        </ul>
+        <div class="stats four">
+          <div class="stat"><strong>10+</strong><span>brand collabs landed</span></div>
+          <div class="stat"><strong>1M+</strong><span>views from the campaign</span></div>
+          <div class="stat"><strong>66</strong><span>errors caught before they reached me</span></div>
+          <div class="stat"><strong>5/5</strong><span>caption checks passed</span></div>
+        </div>
+        <div class="more">
+          <a href="https://github.com/hdhillon02/holiday-collab-outreach-agent">How it's built</a>
+        </div>
+      </div>
+      <div>
+        <h3>How a week runs</h3>
+        <ol class="flow">
+          <li><b>Muse reads Instagram</b><span>My weekly performance, trends and the venues going viral, written into Notion.</span></li>
+          <li><b>Claude finds brands to pitch</b><span>Researches SF and Bay Area brands and scores each lead.</span></li>
+          <li><b>Claude checks the contact</b><span>Only real, published contacts. Stale ones and repeat pitches are rejected.</span></li>
+          <li><b>Pitches drafted in my voice</b><span>Saved as Gmail drafts, with follow-ups for anyone who doesn't reply.</span></li>
+          <li class="you"><b>I review and hit send</b><span>Nothing goes out without me.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="capcut">
+    <ul class="tags"><li>Video</li><li>Creative ops</li><li>Claude Code · CapCut</li></ul>
+    <h2>AI video editing, straight into CapCut</h2>
+    <p class="problem">Editing my recurring video series took 2+ hours an episode. Now Claude does the first edit inside CapCut, and I finish it.</p>
+    <div class="grid">
+      <div>
+        <h3>What I built</h3>
+        <ul class="built">
+          <li>A Claude Code workflow that turns raw talking-head footage and screenshots into a finished, editable CapCut project, plus post copy for Instagram, LinkedIn and X.</li>
+          <li>It picks the best takes, cuts dead air and look-downs, frames screenshots so they never cover my face, and adds word-by-word captions.</li>
+          <li>I trained it step by step on my first edits, so it learned what I like and each round got quicker.</li>
+          <li>One editing process with a different style per series, so a new series doesn't need a new tool.</li>
+        </ul>
+        <div class="stats two">
+          <div class="stat"><strong>15 min</strong><span>to edit an episode, down from 2+ hours</span></div>
+          <div class="stat"><strong>9</strong><span>episodes across 2 series</span></div>
+        </div>
+        <div class="more">
+          <a href="https://github.com/hdhillon02/capcut-ai-editor">How it's built</a>
+        </div>
+      </div>
+      <figure>
+        <img src="img/claudemas-day1-frames.jpg" alt="Frames from a vertical ClaudeMas episode: title and hook on top, captions below, screenshots placed under the face">
+        <img src="img/grokbot-frames.jpg" alt="Frames from a widescreen Grok Bot episode: speaker on the left, phone-framed screenshots in a side panel">
+        <figcaption>Same process, two looks: a vertical daily series and a widescreen split-panel series.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="project" id="b2b-pipeline">
+    <ul class="tags"><li>B2B content</li><li>Work trial</li><li>Claude Code · two AI providers</li></ul>
+    <h2>A B2B content pipeline in one day</h2>
+    <p class="problem">In a one-day work trial, a voice AI startup needed a weekly newsletter plus LinkedIn and X posts in the founder's voice, with nothing made up.</p>
+    <div class="grid">
+      <div>
+        <h3>What I built</h3>
+        <ul class="built">
+          <li>A 5-stage AI content pipeline in Claude Code that drafts a newsletter, plus LinkedIn and X copy, in the founder's voice.</li>
+          <li>A reviewer model from a second AI provider rejects weak drafts and sends them back for a rewrite.</li>
+          <li>It says no when the company has nothing first-hand to add, instead of publishing a generic take.</li>
+        </ul>
+        <div class="stats two">
+          <div class="stat"><strong>5</strong><span>stages, each saved so you can check its work</span></div>
+          <div class="stat"><strong>1 day</strong><span>to build, in a work trial</span></div>
+        </div>
+        <div class="more">
+          <a href="https://github.com/hdhillon02/b2b-ai-content-engine">How it's built</a>
+        </div>
+        <p class="note">Shared with a made-up company, Acme Voice, in place of the real one.</p>
+      </div>
+      <div>
+        <h3>The 5 stages</h3>
+        <ol class="flow">
+          <li><b>Topic radar</b><span>Searches the web and X for the week's voice AI news and ranks it.</span></li>
+          <li><b>Our angle</b><span>Keeps a topic only if the company has something first-hand to say.</span></li>
+          <li><b>Draft</b><span>Writes the newsletter in the company's voice, with a source on every number.</span></li>
+          <li><b>Review</b><span>A second AI tries to break the draft. Fails go back for a rewrite.</span></li>
+          <li><b>Channel posts</b><span>A LinkedIn post and an X post, written for each channel and reviewed the same way.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="video-mailbox">
+    <div class="small">
+      <div>
+        <ul class="tags"><li>Side project</li><li>Vibe-coded with Claude</li></ul>
+        <h2>Video Mailbox</h2>
+        <p class="problem">When I joined Noon Design, our audience was product designers, so I had a whole new world to learn. Instead of a YouTube rabbit hole, I built a pixel-art mailbox that hands me one video a day on AI and design.</p>
+        <div class="more">
+          <a href="https://github.com/hdhillon02/Video-Mailbox">How it's built</a>
+        </div>
+      </div>
+      <figure>
+        <img src="img/video-mailbox.jpg" alt="Video Mailbox: a pink pixel-art mailbox with the words design research, one letter a day">
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Want to talk about building something like this for your team?</p>
+    <ul class="links">
+      <li><a class="solid" href="https://www.linkedin.com/in/harneet-dhillon">Message me on LinkedIn</a></li>
+      <li><a href="https://www.canva.com/design/DAHd1aP5L7c/RSZcbybUWt20m57TYnNt7w/view">Content portfolio</a></li>
+      <li><a href="https://x.com/dhillondiaryy">X</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
