@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harneet Dhillon | AI marketing workflows</title>
-<meta name="description" content="AI workflows built in Claude Code by Harneet Dhillon, a marketer and creator in San Francisco: a content operating system, a holiday collab agent, an AI video editor for CapCut and a B2B content pipeline.">
+<meta name="description" content="AI workflows built by Harneet Dhillon, a marketer and creator in San Francisco: a content operating system, a holiday collab agent, an AI video editor for CapCut and a B2B content pipeline.">
 <meta property="og:title" content="Harneet Dhillon | AI marketing workflows">
-<meta property="og:description" content="AI workflows portfolio by Harneet Dhillon: marketing systems built in Claude Code.">
+<meta property="og:description" content="AI workflows portfolio by Harneet Dhillon: marketing systems built with Claude Code, Grok Bot and Notion.">
 <meta property="og:image" content="https://hdhillon02.github.io/img/claudemas-day1-frames.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238EC3F2'/><text x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>HD</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +72,7 @@
   .about .pane { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: start; }
   .about .pane > .folder { margin-top: 14px; }
   .lede { font-size: 18px; margin: 0 0 18px; }
+  .lede:last-child { margin-bottom: 0; }
   .lede b { font-weight: 700; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
   .links a { display: inline-block; padding: 7px 16px; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; background: #fff; }
@@ -79,9 +80,11 @@
   .links a:hover { background: var(--blue-soft); color: var(--ink); }
   .links a.solid:hover { background: #3A3A40; color: #fff; }
 
+  .links.top { justify-content: center; margin: 26px 0 0; }
+
   /* Dock */
-  nav.dock { margin: 44px auto 8px; max-width: 900px; }
-  nav.dock ol { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 28px; list-style: none; margin: 0; padding: 18px 24px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8); border-radius: 22px; backdrop-filter: blur(8px); }
+  nav.dock { margin: 44px auto 8px; max-width: 1000px; }
+  nav.dock ol { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 20px; list-style: none; margin: 0; padding: 18px 24px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8); border-radius: 22px; backdrop-filter: blur(8px); }
   nav.dock a { display: flex; flex-direction: column; align-items: center; gap: 12px; text-decoration: none; font-size: 13px; font-weight: 700; text-align: center; max-width: 120px; line-height: 1.25; padding-top: 8px; }
   nav.dock a:hover .folder { transform: translateY(-4px); }
   nav.dock .folder { transition: transform .15s; }
@@ -128,6 +131,17 @@
   .small { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
   .small .problem { font-size: 17px; margin-bottom: 16px; }
 
+  /* Videos */
+  .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .video { display: block; text-decoration: none; }
+  .video .cover { position: relative; display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .video img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .video .cover::after { content: ""; position: absolute; left: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.92) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 6l10 6-10 6z' fill='%231C1C1E'/></svg>") center / 22px no-repeat; transition: transform .15s; }
+  .video:hover .cover::after { transform: scale(1.1); }
+  .video b { display: block; font-size: 17px; line-height: 1.3; margin: 14px 0 4px; }
+  .video .what { display: block; font-size: 15px; color: var(--grey); line-height: 1.5; }
+  .video .go { display: block; font-weight: 700; font-size: 15px; margin-top: 8px; text-decoration: underline; text-underline-offset: 3px; }
+
   footer { padding: 20px 0 72px; }
   footer .pane p { margin: 0 0 18px; font-size: 20px; font-weight: 700; }
 
@@ -136,7 +150,7 @@
     header .folder { transform: scale(.7); }
     header .f1 { left: 6%; top: 22px; } header .f2 { right: 6%; top: 30px; } header .f3, header .f4 { display: none; }
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .grid, .small { grid-template-columns: 1fr; gap: 28px; }
+    .grid, .small, .videos { grid-template-columns: 1fr; gap: 28px; }
     .pane { padding: 22px 20px 26px; }
     .bar { padding: 8px 16px 8px 80px; justify-content: flex-start; }
     .pill { font-size: 18px; padding: 5px 14px 3px; }
@@ -156,6 +170,13 @@
     <p class="kicker">AI WORKFLOWS</p>
     <h1>Portfolio</h1>
     <p class="by">BY DHILLON</p>
+    <ul class="links top" aria-label="My links">
+      <li><a class="solid" href="https://www.linkedin.com/in/harneet-dhillon">LinkedIn</a></li>
+      <li><a href="https://www.canva.com/design/DAHd1aP5L7c/RSZcbybUWt20m57TYnNt7w/view">Video portfolio</a></li>
+      <li><a href="https://github.com/hdhillon02">GitHub</a></li>
+      <li><a href="https://x.com/dhillondiaryy">X</a></li>
+      <li><a href="https://www.instagram.com/dhillon.diary">Instagram</a></li>
+    </ul>
   </div>
 </header>
 
@@ -166,14 +187,7 @@
       <span class="folder blue" aria-hidden="true"></span>
       <div>
         <p class="lede">Hey! I'm <b>Harneet Dhillon</b>, a marketer and creator in San Francisco. I've grown my own channels to <b>50K+ followers and 15M+ views</b>, and led creative strategy for performance channels that drove <b>$47.5M in e-commerce sales at Fenty Beauty</b>.</p>
-        <p class="lede">I also build the AI systems behind the work, all in Claude Code. In every one, AI does the drafting and I make the call. Here are a few.</p>
-        <ul class="links">
-          <li><a class="solid" href="https://www.linkedin.com/in/harneet-dhillon">LinkedIn</a></li>
-          <li><a href="https://www.canva.com/design/DAHd1aP5L7c/RSZcbybUWt20m57TYnNt7w/view">Video portfolio</a></li>
-          <li><a href="https://github.com/hdhillon02">GitHub</a></li>
-          <li><a href="https://x.com/dhillondiaryy">X</a></li>
-          <li><a href="https://www.instagram.com/dhillon.diary">Instagram</a></li>
-        </ul>
+        <p class="lede">I also use AI across my work: Claude Code to build systems, Grok Bot as my social media team, and Notion to keep it all in one place. AI does the busywork and I make the call. Here are a few things I've built.</p>
       </div>
     </div>
   </section>
@@ -185,6 +199,8 @@
       <li><a href="#capcut"><span class="folder blue"></span>AI video editing in CapCut</a></li>
       <li><a href="#b2b-pipeline"><span class="folder orange"></span>B2B content pipeline</a></li>
       <li><a href="#video-mailbox"><span class="folder red"></span>Video Mailbox</a></li>
+      <li><a href="#job-search"><span class="folder green"></span>Job search system</a></li>
+      <li><a href="#videos"><span class="folder blue"></span>Grok Bot videos</a></li>
     </ol>
   </nav>
 </div>
@@ -344,6 +360,56 @@
       <figure>
         <img src="img/video-mailbox.jpg" alt="Video Mailbox: a pink pixel-art mailbox with the words design research, one letter a day">
       </figure>
+    </div>
+    </div>
+  </section>
+
+  <section class="project window" id="job-search">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="pill">Job search system</span></div>
+    <div class="pane">
+    <ul class="tags"><li>Research</li><li>Daily automation</li><li>Claude Code · Notion</li></ul>
+    <h2>A job search that runs like a campaign</h2>
+    <p class="problem">I treated my job search like a marketing funnel, and built a system to do the research and keep it organized.</p>
+    <div class="solo">
+      <h3>What I built</h3>
+      <ul class="built">
+        <li>Every morning, Claude checks about 190 company job boards and confirms what's still open.</li>
+        <li>It scores each role against my rules and drafts prep notes in Notion.</li>
+        <li>A checker flags any number that isn't in my facts file, so nothing gets made up.</li>
+        <li>I pick the roles, edit the drafts and submit everything myself.</li>
+      </ul>
+      <div class="more">
+        <a href="https://github.com/hdhillon02/ai-job-search-system">How it's built</a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="project window" id="videos">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="pill">Grok Bot videos</span></div>
+    <div class="pane">
+    <ul class="tags"><li>Video series</li><li>AI storytelling</li><li>Grok Bot · Notion</li></ul>
+    <h2>How I'm using Grok Bot as a marketer and creator</h2>
+    <p class="problem">I also make videos that show people how to set this up. Here are three from X.</p>
+    <div class="videos">
+      <a class="video" href="https://x.com/dhillondiaryy/status/2123550335683965077">
+        <span class="cover"><img src="img/grok-social-team.jpg" alt="Harneet talking to camera next to a panel that says my AI social media team"></span>
+        <b>My AI social media team</b>
+        <span class="what">Three bots that help me plan, research and post across four accounts.</span>
+        <span class="go">Watch on X</span>
+      </a>
+      <a class="video" href="https://x.com/dhillondiaryy/status/2125666071193780489">
+        <span class="cover"><img src="img/grok-idea-capture.jpg" alt="Harneet talking to camera in a room with holiday lights"></span>
+        <b>A bot that remembers my ideas</b>
+        <span class="what">I send Dory every idea, post and to-do, and she files it in the right Notion table.</span>
+        <span class="go">Watch on X</span>
+      </a>
+      <a class="video" href="https://x.com/dhillondiaryy/status/2128564558205952089">
+        <span class="cover"><img src="img/grok-venue-finder.jpg" alt="Harneet talking to camera next to photos from events"></span>
+        <b>A bot that finds event venues</b>
+        <span class="what">It finds venues and booking contacts, drafts the outreach and reminds me to follow up. Nothing sends without me.</span>
+        <span class="go">Watch on X</span>
+      </a>
     </div>
     </div>
   </section>
